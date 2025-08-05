@@ -121,3 +121,81 @@ button[type="submit"]:disabled {
 .google-login {
   margin-top: 1rem;
 }
+
+.google-error {
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.google-error p {
+  margin: 0 0 0.5rem 0;
+  color: #856404;
+  font-weight: 500;
+}
+
+.google-error small {
+  color: #856404;
+  font-size: 0.875rem;
+}
+
+.google-error details {
+  text-align: left;
+}
+
+.google-error details summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #495057;
+}
+
+.google-error details summary:hover {
+  color: #007bff;
+}
+
+.google-error ol, .google-error ul {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.google-error li {
+  margin: 0.25rem 0;
+}
+
+.google-error a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.google-error a:hover {
+  text-decoration: underline;
+}
+
+.google-loading {
+  text-align: center;
+  color: #6c757d;
+  font-size: 0.9rem;
+  padding: 0.5rem;
+}
+
+.google-disabled-notice {
+  background-color: #e2e3e5;
+  border: 1px solid #d6d8db;
+  border-radius: 4px;
+  padding: 0.75rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.google-disabled-notice p {
+  margin: 0 0 0.25rem 0;
+  color: #495057;
+  font-size: 0.9rem;
+}
+
+.google-disabled-notice small {
+  color: #6c757d;
+  font-size: 0.8rem;
+}
