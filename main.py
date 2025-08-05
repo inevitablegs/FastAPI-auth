@@ -9,6 +9,31 @@ bearer_scheme = HTTPBearer()
 app = FastAPI()
 app.include_router(user_router)
 
+
+from auth_google import router as google_router
+app.include_router(google_router)
+
+
+from fastapi import FastAPI, Request
+from fastapi.templating import Jinja2Templates
+from fastapi.responses import HTMLResponse
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+templates = Jinja2Templates(directory="templates")
+
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
+
+@app.get("/", response_class=HTMLResponse)
+def login_page(request: Request):
+    return templates.TemplateResponse("login.html", {
+        "request": request,
+        "google_client_id": GOOGLE_CLIENT_ID
+    })
+
+
+
 def get_current_user(request: Request):
     token = request.headers.get("Authorization")
     if not token:
