@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Depends, HTTPException, Request, Security
+from fastapi.middleware.cors import CORSMiddleware
 from jose import jwt, JWTError
 from auth import SECRET_KEY, ALGORITHM
 from routes.user import router as user_router
@@ -7,6 +8,16 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 bearer_scheme = HTTPBearer()
 
 app = FastAPI()
+
+# Add CORS middleware to allow React frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # React dev server
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(user_router)
 
 
